@@ -1,40 +1,173 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOVA Market | Tu tienda online</title>
-<meta name="description" content="Descubre productos prácticos para tu día a día en NOVA Market.">
+<title>NOVA Market</title>
 <style>
-:root{--ink:#172033;--muted:#667085;--brand:#5b5ce2;--bg:#f6f7fb;--line:#e7e9f0}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
-header{background:#fff;border-bottom:1px solid var(--line);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0}
-.logo{font-size:24px;font-weight:800;letter-spacing:1px}.logo span{color:var(--brand)}
-button{border:0;border-radius:10px;padding:12px 16px;background:var(--brand);color:white;font-weight:700;cursor:pointer}
-.hero{padding:64px 6%;background:linear-gradient(120deg,#171b38,#4547a8);color:white}
-.hero h1{font-size:clamp(32px,6vw,54px);max-width:650px;margin:0 0 14px}.hero p{font-size:18px;max-width:560px;line-height:1.6;color:#e3e5ff}
-main{max-width:1100px;margin:38px auto;padding:0 18px}.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.product-art{height:155px;display:grid;place-items:center;background:#eef0ff;font-size:64px}.details{padding:18px}.details h3{margin:0 0 8px}.details p{color:var(--muted);line-height:1.45;min-height:42px}.price{font-size:20px;font-weight:800;margin:12px 0}
-.notice{background:#fff8e6;border:1px solid #f1dfaa;padding:14px;border-radius:12px;color:#735b19;line-height:1.5;margin:28px 0}
-footer{text-align:center;padding:30px 16px;color:var(--muted);background:#fff;margin-top:50px;border-top:1px solid var(--line)}
-#cart{font-weight:700}
-@media(max-width:600px){header{padding:14px 4%}.logo{font-size:20px}.hero{padding:48px 6%}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f6f7fb;color:#172033}
+header{background:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.logo{font-size:23px;font-weight:900}
+.logo span{color:#635bdb}
+button{border:0;border-radius:10px;padding:12px 16px;background:#635bdb;color:white;font-weight:bold;cursor:pointer}
+.hero{padding:65px 7%;background:linear-gradient(120deg,#17172f,#5146bd);color:white}
+.hero h1{font-size:clamp(35px,6vw,55px);max-width:650px}
+.hero p{font-size:18px;line-height:1.6}
+.hero button{background:white;color:#39339a}
+main{max-width:1150px;margin:40px auto;padding:0 18px}
+.search{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin:15px 0}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.categories button{background:white;color:#172033;border:1px solid #ddd}
+.categories button.active{background:#635bdb;color:white}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:white;border-radius:16px;overflow:hidden;border:1px solid #e9e9ef}
+.art{height:160px;background:#ededfa;display:grid;place-items:center;font-size:65px}
+.details{padding:17px}
+.details h3{margin:8px 0}
+.details p{color:#707789;min-height:38px;line-height:1.4}
+.price{font-size:21px;font-weight:900;margin:15px 0}
+.details button{width:100%}
+#cartPanel{display:none;position:fixed;inset:0;background:#0008;z-index:20}
+.cart{background:white;position:absolute;right:0;top:0;width:min(420px,100%);height:100%;padding:22px;overflow:auto}
+.cartItem{padding:15px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:10px}
+.cartItem button{padding:7px 10px}
+footer{text-align:center;background:white;padding:35px;margin-top:55px;color:#707789}
+@media(max-width:600px){
+.hero{padding:45px 6%}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.art{height:125px;font-size:48px}
+.details{padding:11px}
+.details h3{font-size:15px}
+.details p{font-size:12px}
+.details button{font-size:12px;padding:10px 5px}
+}
 </style>
 </head>
 <body>
-<header><div class="logo">NOVA <span>MARKET</span></div><div id="cart">🛒 Carrito: <span id="count">0</span></div></header>
-<section class="hero"><h1>Encuentra algo que te haga el día más fácil.</h1><p>Productos prácticos, ideas útiles y novedades para tu día a día. Descubre NOVA Market.</p><button onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Ver productos</button></section>
+
+<header>
+<div class="logo">NOVA <span>MARKET</span></div>
+<button onclick="openCart()">🛒 Carrito (<span id="count">0</span>)</button>
+</header>
+
+<section class="hero">
+<h1>Las tendencias que estabas buscando.</h1>
+<p>Gadgets, accesorios y productos increíbles para tu día a día.</p>
+<button onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">DESCUBRIR PRODUCTOS</button>
+</section>
+
 <main id="catalogo">
-<div class="section-title"><div><h2>Productos destacados</h2><p style="color:#667085">Una selección de ideas para descubrir.</p></div></div>
-<div class="products">
-<article class="card"><div class="product-art">🎧</div><div class="details"><h3>Auriculares inalámbricos</h3><p>Un compañero práctico para escuchar música y contenido.</p><div class="price">19,99 €</div><button onclick="add()">Añadir al carrito</button></div></article>
-<article class="card"><div class="product-art">💡</div><div class="details"><h3>Lámpara LED de ambiente</h3><p>Ilumina tu espacio con un toque diferente.</p><div class="price">14,99 €</div><button onclick="add()">Añadir al carrito</button></div></article>
-<article class="card"><div class="product-art">🥤</div><div class="details"><h3>Botella reutilizable</h3><p>Una opción cómoda para llevar tu bebida.</p><div class="price">12,99 €</div><button onclick="add()">Añadir al carrito</button></div></article>
-<article class="card"><div class="product-art">🧹</div><div class="details"><h3>Mini aspirador portátil</h3><p>Una idea compacta para pequeñas limpiezas.</p><div class="price">24,99 €</div><button onclick="add()">Añadir al carrito</button></div></article>
+<h2>🔥 Productos destacados</h2>
+<p>Descubre nuestra selección de tendencias.</p>
+<input class="search" id="search" placeholder="🔎 Buscar productos..." oninput="render()">
+
+<div class="categories">
+<button class="active" onclick="filter('Todos',this)">Todos</button>
+<button onclick="filter('Tecnología',this)">Tecnología</button>
+<button onclick="filter('Hogar',this)">Hogar</button>
+<button onclick="filter('Accesorios',this)">Accesorios</button>
 </div>
-<div class="notice"><strong>Importante:</strong> esta es una demostración visual. Los productos y precios son ejemplos; el carrito no procesa pedidos ni pagos. Antes de vender, añade productos reales, proveedor, costes y condiciones legales, y configura un sistema de pago seguro.</div>
+
+<div class="products" id="products"></div>
 </main>
-<footer>© 2026 NOVA Market · Contacto: 123vaquerosalcedo@gmail.com</footer>
-<script>let n=0;function add(){n++;document.getElementById('count').textContent=n;}</script>
-</body></html>
+
+<div id="cartPanel" onclick="if(event.target===this)closeCart()">
+<div class="cart">
+<button onclick="closeCart()">Cerrar ✕</button>
+<h2>Tu carrito 🛒</h2>
+<div id="cartItems"></div>
+<h2>Total: <span id="total">0,00 €</span></h2>
+<button style="width:100%" onclick="checkout()">Continuar con la compra</button>
+<p style="color:#888;font-size:12px">Los pagos todavía no están conectados.</p>
+</div>
+</div>
+
+<footer>
+<div class="logo">NOVA <span>MARKET</span></div>
+<p>Descubre. Elige. Disfruta.</p>
+<p>Contacto: 123vaquerosalcedo@gmail.com</p>
+<p>© 2026 NOVA Market</p>
+</footer>
+
+<script>
+const products=[
+{id:1,name:"Auriculares inalámbricos",price:19.99,cat:"Tecnología",emoji:"🎧",desc:"Escucha tu música donde quieras."},
+{id:2,name:"Lámpara LED RGB",price:14.99,cat:"Hogar",emoji:"💡",desc:"Ilumina tu habitación con estilo."},
+{id:3,name:"Mini aspirador portátil",price:24.99,cat:"Tecnología",emoji:"🧹",desc:"Limpieza cómoda y sencilla."},
+{id:4,name:"Botella térmica",price:12.99,cat:"Accesorios",emoji:"🥤",desc:"Lleva tu bebida favorita."},
+{id:5,name:"Soporte móvil",price:9.99,cat:"Accesorios",emoji:"📱",desc:"Comodidad para tu teléfono."},
+{id:6,name:"Proyector de estrellas",price:29.99,cat:"Hogar",emoji:"🌌",desc:"Crea un ambiente especial."},
+{id:7,name:"Organizador multifunción",price:16.99,cat:"Hogar",emoji:"🗂️",desc:"Todo en su sitio."},
+{id:8,name:"Luz LED escritorio",price:18.99,cat:"Tecnología",emoji:"✨",desc:"Ilumina tu zona de trabajo."}
+];
+
+let cart=JSON.parse(localStorage.getItem("novaCart")||"{}");
+let category="Todos";
+
+function money(n){return n.toLocaleString("es-ES",{style:"currency",currency:"EUR"})}
+
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=products.filter(p=>(category==="Todos"||p.cat===category)&&p.name.toLowerCase().includes(q));
+document.getElementById("products").innerHTML=list.map(p=>`
+<article class="card">
+<div class="art">${p.emoji}</div>
+<div class="details">
+<small>${p.cat}</small>
+<h3>${p.name}</h3>
+<p>${p.desc}</p>
+<div class="price">${money(p.price)}</div>
+<button onclick="add(${p.id})">Añadir al carrito</button>
+</div></article>`).join("")||"<p>No hay resultados.</p>";
+}
+
+function filter(c,b){
+category=c;
+document.querySelectorAll(".categories button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+render();
+}
+
+function save(){localStorage.setItem("novaCart",JSON.stringify(cart))}
+
+function add(id){
+cart[id]=(cart[id]||0)+1;
+save();updateCart();
+alert("Producto añadido al carrito");
+}
+
+function change(id,n){
+cart[id]=(cart[id]||0)+n;
+if(cart[id]<=0)delete cart[id];
+save();updateCart();
+}
+
+function updateCart(){
+let count=Object.values(cart).reduce((a,b)=>a+b,0),total=0;
+document.getElementById("count").textContent=count;
+document.getElementById("cartItems").innerHTML=Object.entries(cart).map(([id,qty])=>{
+let p=products.find(x=>x.id===Number(id));
+if(!p)return "";
+total+=p.price*qty;
+return `<div class="cartItem">
+<div><b>${p.emoji} ${p.name}</b><br>${money(p.price)} × ${qty}</div>
+<div><button onclick="change(${id},-1)">−</button> <button onclick="change(${id},1)">+</button></div>
+</div>`;
+}).join("")||"<p>Tu carrito está vacío.</p>";
+document.getElementById("total").textContent=money(total);
+}
+
+function openCart(){document.getElementById("cartPanel").style.display="block";updateCart()}
+function closeCart(){document.getElementById("cartPanel").style.display="none"}
+
+function checkout(){
+if(!Object.keys(cart).length){alert("Tu carrito está vacío.");return}
+alert("El pago aún no está configurado. No se ha realizado ningún cobro.");
+}
+
+render();updateCart();
+</script>
+</body>
+</html>
